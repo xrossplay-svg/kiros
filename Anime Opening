@@ -1,0 +1,83 @@
+// ==========================================
+// --- OPENING THEME VIDEO MASTER CODE ---
+// ==========================================
+
+// --- ASSET DEFINITIONS ---
+DEFINE MUSIC_TRACK      = "Heartbeat_Error_Pop_Track_Taglish_Mix_Final.wav";
+DEFINE VOCAL_TRACK      = "kiros_op_full_chorus_vocal.wav";
+DEFINE FONT             = "Neon_Digital_Font";
+DEFINE CHAR_K           = {ID: "Kiros", Color: "Pink", ModelSheet: "Kiros_Model.png"};
+DEFINE CHAR_ELITES      = [
+    {ID: "DemonLord", Color: "BlackRed", ModelSheet: "DemonLord_Model.png"},
+    {ID: "Hero", Color: "Blue", ModelSheet: "Hero_Model.png"},
+    {ID: "Zenn", Color: "Gold", ModelSheet: "Zenn_Model.png"},
+    {ID: "GuildMaster", Color: "Purple", ModelSheet: "GuildMaster_Model.png"}
+];
+DEFINE VFX_EFFECTS      = {
+    "Glitch": "Vibrating_Double_Lines",
+    "Aura": "PinkAura_Breathing",
+    "MagicGlow": "Volumetric_Light_Particles",
+    "SpeedLines": "Radial_Speed"
+};
+DEFINE STYLE_MASTER     = "BL_Harem_Isekai_PREMIUM_PRODUCTION_V3";
+
+// --- VIDEO OUTPUT SETTINGS ---
+DEFINE VIDEO_RESOLUTION = "1920x1080";
+DEFINE FRAME_RATE       = 24; // 24 FPS cinematic
+DEFINE TOTAL_DURATION   = 90; // seconds
+DEFINE EXPORT_FORMAT    = "MP4";
+
+// ==========================================
+// --- SEQUENCE TIMELINE ---
+// ==========================================
+
+// 0:00 - 0:08: INTRO
+START_MUSIC(MUSIC_TRACK);
+PLAY_VOCAL(VOCAL_TRACK, start_time=0.0);
+DISPLAY(TITLE_CARD, text="HEARTBEAT ERROR", font=FONT, style=STYLE_MASTER.LINE_WORK.SYSTEM_ERROR);
+SCENE(CloseUp: Eros_Smirking, lens=STYLE_MASTER.LENS_FOCUS, line_work=STYLE_MASTER.LINE_WORK.CHARACTERS);
+VFX(Glitch, intensity="medium");
+
+// 0:08 - 0:30: VERSE / PRE-CHORUS
+SCENE(Kiros_Running, style=STYLE_MASTER.AESTHETIC);
+SCENE(SlowMotion: Four_Hands_Reaching, line_work=STYLE_MASTER.LINE_WORK.EMPHASIS);
+SCENE_MONTAGE(CHAR_ELITES_POSES, filter="Shōnen-ai Intense Gazes");
+AUDIO_CUE("Oh-oh-oh, heartbeat ko, may Error na!");
+VFX(Aura, target="Kiros", color="Pink", intensity="soft");
+
+// 0:30 - 1:00: CHORUS - DANCE HOOK
+BEAT_DROP("Heavy_Synth_Pop");
+CHOREO_ACTION(All_5_Perform_LogOutPout, animation_rate="High_Frame_Rate_Key_Animation");
+DISPLAY(Lyrics="LOVE IS LAG-GING! (Lagging!) Log-Out na ba? ERROR! ERROR! Ang True Love ko, parang glitch!", font=FONT, effect=STYLE_MASTER.LINE_WORK.SYSTEM_ERROR);
+VISUAL_CUE(CloseUp: DemonLord_Hand_on_Kiros_Shoulder);
+VFX(MagicGlow, target="All", intensity="medium");
+
+// 1:00 - 1:30: BRIDGE / OUTRO
+MONTAGE_START("Action_Comedy", animation_rate="High_Frame_Rate_Key_Animation");
+ACTION(DemonLord_vs_Zenn_Gold, camera="dynamic_3D_rotation");
+SCENE_CUT(DemonLord_Hero_Stare_Down, lens=STYLE_MASTER.LENS_FOCUS);
+FINAL_SCENE(All_5_in_Cottage, lighting="warm_soft");
+CHARACTER_ACTION(Kiros: Wink_and_Pout_to_Camera);
+
+// ==========================================
+// --- AUDIO INTEGRATION ---
+// ==========================================
+SYNC_AUDIO(MUSIC_TRACK, VOCAL_TRACK, total_duration=TOTAL_DURATION, bpm=145);
+ADD_HARMONIES(VOCAL_TRACK, pattern="chorus", style="light_fluffy");
+ADD_EFFECTS(VOCAL_TRACK, effects=["reverb_plate", "delay_subtle"]);
+
+// ==========================================
+// --- VFX / POST-PROCESSING ---
+// ==========================================
+APPLY_VFX(VFX_EFFECTS.Glitch, target="TitleCard, SystemErrors", intensity="high");
+APPLY_VFX(VFX_EFFECTS.Aura, target="Kiros", intensity="medium");
+APPLY_VFX(VFX_EFFECTS.MagicGlow, target="All", intensity="soft");
+APPLY_VFX(VFX_EFFECTS.SpeedLines, target="ActionScenes", intensity="medium");
+
+// Color grading
+COLOR_GRADE(contrast="high", saturation="vibrant", glow="neon_pastel");
+
+// ==========================================
+// --- EXPORT ---
+// ==========================================
+EXPORT_VIDEO(file_name="Kiros_BL_Isekai_OP.mp4", resolution=VIDEO_RESOLUTION, frame_rate=FRAME_RATE, format=EXPORT_FORMAT);
